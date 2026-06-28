@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WorldScope Ultimate Demo</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins,sans-serif}
+html{scroll-behavior:smooth}
+body{background:#f4f4f4;color:#222;overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;padding:18px 5%;background:#ffffffee;backdrop-filter:blur(10px);display:flex;justify-content:space-between;align-items:center;z-index:1000;box-shadow:0 2px 15px rgba(0,0,0,.08)}
+nav button,.btn,.cat,.read,.circle{background:#222;color:#fff;border:none;cursor:pointer}
+header{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:120px 20px 60px;background:radial-gradient(circle at top,#fff,#f2f2f2,#e7e7e7)}
+.binocular{display:flex;gap:30px;align-items:center;margin-bottom:50px}
+.lens{width:190px;height:190px;border:8px solid #222;border-radius:50%;background:#fff;position:relative;overflow:hidden;box-shadow:0 15px 35px rgba(0,0,0,.15)}
+.lens:before{content:'';position:absolute;width:50px;height:220%;background:linear-gradient(transparent,gold,transparent);animation:shine 3s infinite}
+@keyframes shine{from{left:-70px}to{left:240px}}
+.earth{font-size:90px;animation:spin 20s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+h1{font-size:5rem}
+.tag{max-width:800px;color:#666;line-height:1.8;font-size:1.15rem;margin:25px 0 65px}
+.btn{padding:22px 48px;border-radius:45px;font-size:1.25rem;margin-bottom:55px}
+.categories{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1100px}
+.cat{padding:16px 28px;border-radius:35px;font-size:1rem}
+#searchPanel{display:none;position:absolute;right:5%;top:75px;background:#fff;padding:15px;border-radius:15px;box-shadow:0 10px 25px rgba(0,0,0,.15)}
+#searchPanel input{padding:12px;width:260px;border:1px solid #ddd;border-radius:10px}
+#slides{padding:40px 0}
+.slide{width:92vw;max-width:1550px;margin:30px auto;background:#fff;border-radius:30px;padding:30px;box-shadow:0 20px 50px rgba(0,0,0,.1)}
+.slide img{width:100%;height:60vh;object-fit:cover;border-radius:20px}
+.info{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-top:20px}
+.read{padding:16px 30px;border-radius:30px}
+#article{display:none;background:#fff;min-height:100vh;padding:90px 8%}
+#article img{width:100%;max-height:420px;object-fit:cover;border-radius:20px;margin:20px 0}
+#content{line-height:1.9}
+.controls{position:fixed;right:25px;bottom:25px;display:none;flex-direction:column;gap:12px}
+.circle{width:65px;height:65px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px}
+@media(max-width:900px){
+.lens{width:110px;height:110px}.earth{font-size:55px}h1{font-size:3rem}
+.info{flex-direction:column;align-items:flex-start}
+.slide img{height:35vh}
+}
+</style>
+</head>
+<body>
+<nav>
+<b>🌍 WorldScope</b>
+<div>
+<button class="cat" onclick="toggleSearch()">Explore 🔍</button>
+<div id="searchPanel">
+<input id="place" placeholder="Search history of a place">
+<button class="cat" onclick="searchHistory()">Search</button>
+</div>
+</div>
+</nav>
+
+<header>
+<div class="binocular">
+<div class="lens"></div>
+<div class="earth">🌍</div>
+<div class="lens"></div>
+</div>
+<h1>WorldScope</h1>
+<p class="tag">Discover world events, science, technology, sports and history in a friendly, engaging and easy-to-read format.</p>
+<button class="btn" onclick="document.getElementById('slides').scrollIntoView()">Explore Today's World</button>
+
+<div class="categories">
+<button class="cat" onclick="openCategory('World News')">🌍 World News</button>
+<button class="cat" onclick="openCategory('Technology')">🤖 Technology</button>
+<button class="cat" onclick="openCategory('Science')">🚀 Science</button>
+<button class="cat" onclick="openCategory('Sports')">⚽ Sports</button>
+<button class="cat" onclick="openCategory('Environment')">🌱 Environment</button>
+<button class="cat" onclick="openCategory('Human Stories')">❤️ Human Stories</button>
+</div>
+</header>
+
+<section id="slides"></section>
+
+<section id="article">
+<button class="cat" onclick="goHome()">← Back to Home</button>
+<h1 id="title"></h1>
+<p id="meta"></p>
+<img id="photo">
+<div id="content"></div>
+</section>
+
+<div class="controls" id="controls">
+<div class="circle" onclick="prev()">▲</div>
+<div class="circle" onclick="next()">▼</div>
+</div>
+
+<script>
+const headlines=[
+{t:"BBC-style: Global Summit Concludes",d:"World leaders discussed major international issues.",i:"https://picsum.photos/1400/700?1"},
+{t:"BBC-style: Scientific Breakthrough",d:"Researchers announced promising discoveries.",i:"https://picsum.photos/1400/700?2"},
+{t:"BBC-style: International Sports Highlights",d:"Athletes achieved remarkable performances.",i:"https://picsum.photos/1400/700?3"}
+];
+slides.innerHTML=headlines.map((n,i)=>`
+<div class="slide">
+<img src="${n.i}">
+<div class="info">
+<div>
+<h2>${n.t}</h2>
+<p>${n.d}</p>
+<small>BBC-style demo • Today</small>
+</div>
+<button class="read" onclick="showArticle('${n.t}','Today','${n.i}','${n.d}')">Read Full Story</button>
+</div>
+</div>`).join("");
+
+function showArticle(t,m,img,d){
+article.style.display='block';
+title.innerText=t;
+meta.innerText=m;
+photo.src=img;
+content.innerHTML=`<p>${d}</p><br>
+<p>This page represents the complete story with background, timeline, impact, expert analysis and related information.</p>
+<br><p>When connected to live news services, this section can display current articles automatically.</p>`;
+window.scrollTo({top:article.offsetTop,behavior:'smooth'});
+}
+
+const days=["Yesterday","2 Days Ago","3 Days Ago"];
+let current=0,topic="";
+function openCategory(t){
+topic=t; current=0; controls.style.display='flex'; render();
+}
+function render(){
+showArticle(topic+" Update",days[current],
+"https://picsum.photos/1400/700?random="+(current+20),
+"Detailed "+topic+" article from "+days[current]+".");
+}
+function next(){if(current<2){current++;render();}}
+function prev(){if(current>0){current--;render();}}
+function goHome(){
+article.style.display='none';
+controls.style.display='none';
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleSearch(){
+searchPanel.style.display=searchPanel.style.display=='block'?'none':'block';
+}
+function searchHistory(){
+const p=place.value||"Unknown Place";
+showArticle("History of "+p,"Historical Overview",
+"https://picsum.photos/1400/700?history",
+"This section can present the history, timeline, culture, important events and notable figures associated with "+p+".");
+}
+</script>
+</body>
+</html>
